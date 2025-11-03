@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A MIDTERM REQUIREMENT IN THEORIES OF PERSONALITY</title>
+    <!-- Load Tailwind CSS (Utility classes for styling) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom CSS Variables and Styling for a Dark, Scholarly Theme */
+        :root {
+            --color-bg-primary: #1a1a2e; /* Deep blue/purple dark dark background */
+            --color-bg-secondary: #21213b; /* Card background */
+            --color-text-primary: #e0e0e0; /* Light text */
+            --color-accent-gold: #ffc72c; /* Brighter Gold Accent */
+            --color-accent-highlight: #4a4a6e; /* Subtle separator */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-primary);
+        }
+        .magazine-container {
+            background-color: var(--color-bg-secondary);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+            max-width: 1200px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--color-accent-gold);
+            text-shadow: 0 0 5px rgba(255, 199, 44, 0.3);
+        }
+        .toc-item {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        .toc-item:hover {
+            color: var(--color-accent-gold);
+            transform: translateX(4px);
+        }
+        /* Style for the currently selected theory in the TOC */
+        .active-theory {
+            border-left: 5px solid var(--color-accent-gold) !important;
+            padding-left: 1rem;
+            color: var(--color-accent-gold);
+            background-color: #2c2c4a;
+        }
+        .interactive-card {
+            background-color: #2c2c4a;
+            border: 1px solid var(--color-accent-highlight);
+        }
+        .detail-point {
+            border-left: 4px solid var(--color-accent-gold);
+            padding-left: 0.75rem;
+            margin-bottom: 0.75rem;
+            line-height: 1.6;
+        }
+        .content-area::-webkit-scrollbar {
+            width: 8px;
+        }
+        .content-area::-webkit-scrollbar-thumb {
+            background-color: var(--color-accent-gold);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 flex justify-center">
+
+    <div id="app" class="magazine-container rounded-xl w-full p-4 md:p-10">
+
+        <!-- Cover Page & Header Requirements -->
+        <header class="text-center mb-10 pb-5 border-b border-gray-700">
+            <h1 class="text-3xl md:text-5xl section-title font-extrabold leading-tight">A MIDTERM REQUIREMENT IN THEORIES OF PERSONALITY</h1>
+            <p class="text-xl text-gray-300 mt-4 font-semibold">By Niña Khim B. Albento</p>
+            <div class="mt-2 text-base text-gray-400 space-y-1">
+                <p>BS PSYCHOLOGY 2B</p>
+                <p>Course & Subject: Theories of Personality</p>
+                <p>Date: November 3, 2025</p>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="flex flex-col lg:flex-row gap-8">
+
+            <!-- Left Sidebar: Table of Contents (TOC) -->
+            <aside class="lg:w-1/4 p-4 rounded-lg interactive-card h-fit sticky top-4">
+                <h2 class="text-2xl font-bold section-title mb-4">Theorists & Frameworks</h2>
+                <nav id="toc-menu">
+                    <!-- TOC items will be populated by JS -->
+                </nav>
+            </aside>
+
+            <!-- Right Content Area: The Magazine Pages -->
+            <main class="lg:w-3/4 content-area max-h-[80vh] overflow-y-auto">
+                <div id="theory-content">
+                    <!-- Default Landing Page / Introduction -->
+                    <div id="landing-page" class="p-6">
+                        <h2 class="text-3xl section-title font-bold mb-4">Introduction: Why We Study Personality</h2>
+                        <p class="text-lg mb-6 text-gray-300">Have you ever wondered why people act the way they do? Personality theories are like maps that help us understand the unique patterns of thinking, feeling, and acting that make up an individual. These theories matter because they are the foundation of psychology, helping counselors and therapists understand where problems come from and how to help people grow.</p>
+                        <p class="text-lg mb-6 text-gray-300">On the left, you'll find five influential thinkers. Click on any name to explore their ideas, see how they apply to your life, and read a fair critique of their work.</p>
+                    </div>
+
+                    <!-- Content for selected theory will be injected here -->
+                </div>
+                
+                <div id="conclusion-section" class="p-6 mt-10 border-t border-gray-700">
+                    <h2 class="text-3xl section-title font-bold mb-4">4. Conclusion: My Takeaway</h2>
+                    <p class="text-gray-300 mb-6">If I had to pick the most helpful theory for a student today, it would be Karen Horney's Psychoanalytic Social Psychology. Why? Because it directly tackles the problems of modern life—the pressure to be perfect ("Tyranny of the Shoulds") and the feeling of loneliness in a world that’s constantly online but often distant (Basic Anxiety).</p>
+                    <p class="text-gray-300 mb-6">Horney’s focus on the power of relationships and the importance of finding your genuine "Real Self" is much more practical than Freud's focus on childhood sex drives. She gives us a clear path: psychological health is about dropping the need to be perfect for others and embracing who you really are. This makes her work incredibly relevant for navigating social media and career pressures today.</p>
+                    
+                    <h2 class="text-3xl section-title font-bold mb-4 mt-8">5. References</h2>
+                    <div class="text-sm text-gray-500 space-y-1">
+                        <p class="detail-point">Feist, J., Feist, G. J., & Roberts, T.-A. (2018). Theories of personality* (9th ed.). McGraw-Hill Education.</p>
+                        <p class="detail-point">Horney, K. (1945). Our inner conflicts: A constructive theory of neurosis*. W. W. Norton & Company.</p>
+                        <p class="detail-point">Jung, C. G. (1968). Man and his symbols*. Dell Publishing.</p>
+                        <p class="detail-point">Freud, S. (1962). The ego and the id*. W. W. Norton & Company.</p>
+                        <p class="detail-point">Fromm, E. (1941). Escape from freedom*. Henry Holt and Company.</p>
+                        <p class="detail-point">Adler, A. (1927). Understanding human nature*. Greenberg.</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+    </div>
+
+    <script>
+        // --- E-MAGAZINE DATA (Detailed Content) ---
+        const theories = [
+            {
+                id: 'freud',
+                name: 'Sigmund Freud',
+                theory: 'Psychoanalytic Theory',
+                image_url: 'https://share.google/images/5vGtZZ6l3UR7i3erR',
+                core_concepts: [
+                    { title: 'The Id (The Child)', text: 'The part of you that wants what it wants, right now! It operates only on the Pleasure Principle, ignoring rules and reality.' },
+                    { title: 'The Ego (The Adult)', text: 'The peacekeeper. It operates on the Reality Principle, trying to balance the demands of the Id, the Superego, and the outside world.' },
+                    { title: 'The Superego (The Parent)', text: 'Your conscience. It holds all your morals and ideals, making you feel proud when you do good and guilty when you mess up.' }
+                ],
+                development: [
+                    { stage: 'Oral Stage (Birth–1 Year)', text: 'Focus is on the mouth (feeding, sucking). Fixation here can lead to habits like smoking or being overly dependent later on.' },
+                    { stage: 'Phallic Stage (3–6 Years)', text: 'Children start noticing the difference between genders. This is where the famous Oedipus and Electra complexes take place, which are important for forming your conscience.' },
+                    { stage: 'Latency Period (6–12 Years)', text: 'A calm period where sexual feelings are put on hold. Energy is directed toward school, friends, and hobbies instead.' }
+                ],
+                application: 'When a calm person suddenly explodes in anger and screams at another driver, they might be experiencing Displacement. Their conscious self (Ego) can’t yell at their boss (Superego forbids it), so the hidden aggressive feelings (Id) are released and directed toward a safer target—an unknown driver.',
+                strengths: 'Freud deserves credit for inventing the "talking cure" and forcing psychology to look at the powerful influence of the unconscious mind. He was the first to show that early childhood experiences truly shape who we become.',
+                weaknesses: 'The biggest problem is that it’s hard to prove or disprove (low Falsifiability). Many modern psychologists criticize the theory for being too focused on sex and aggression and being generally pessimistic about human nature.',
+                humanity: ['Deterministic: Your behavior is decided by hidden, unconscious drives.', 'Pessimistic: Humans are always fighting inner conflicts.', 'Past-Driven: Who you are today was decided by your childhood experiences.']
+            },
+            {
+                id: 'jung',
+                name: 'Carl Jung',
+                theory: 'Analytical Psychology',
+                image_url: 'https://share.google/images/eVyTVSupR7Dc1Ejjw',
+                core_concepts: [
+                    { title: 'Collective Unconscious', text: 'A deep part of our mind that we inherit, filled with universal ideas and images called Archetypes (like the Hero or the Mother).' },
+                    { title: 'The Shadow', text: 'The dark side of your personality—all the traits you deny or repress. Accepting your Shadow is a key step to becoming whole.' },
+                    { title: 'The Persona', text: 'The mask you wear in public to deal with society. It’s the identity you present, which may hide your real self.' }
+                ],
+                development: [
+                    { stage: 'Childhood & Youth (Birth–Midlife)', text: 'Focus is on building up the Ego and finding your place in the outside world (school, career).' },
+                    { stage: 'Middle Life (Midlife Crisis)', text: 'A crucial shift where attention must move from external achievements to internal, spiritual, and philosophical growth. Failing this leads to stagnation.' },
+                    { stage: 'Old Age', text: 'Preparing for the end of life. The unconscious becomes dominant, leading to a final integration of the self (Individuation).' }
+                ],
+                application: 'Why are stories about a "Wise Old Mentor" (like Dumbledore or Yoda) instantly recognizable and comforting in every culture? Because they tap into the universal Wise Old Man Archetype that exists in our collective unconscious.',
+                strengths: 'Jung gave psychology a much-needed focus on the spiritual and cultural side of life. His idea of psychological types is still used today in career counseling and team-building tools like the Myers-Briggs Type Indicator (MBTI).',
+                weaknesses: 'Many of his core ideas, like the Collective Unconscious, are extremely abstract and difficult to test scientifically. Critics say his work is sometimes more like philosophy than actual science.',
+                humanity: ['More Free Choice: You have the ability to make conscious choices and change your future.', 'Optimistic: Humans are constantly striving for growth and wholeness.', 'Goal-Driven: Your life is guided by the future goal of becoming a complete person.']
+            },
+            {
+                id: 'adler',
+                name: 'Alfred Adler',
+                theory: 'Individual Psychology',
+                image_url: 'https://share.google/images/N5olNW4qXEKvIefty',
+                core_concepts: [
+                    { title: 'Inferiority Feelings', text: 'The universal feeling of being small or weak as a child. This feeling is not bad; it’s the engine that pushes all humans to try and be better (strive for Superiority).' },
+                    { title: 'Fictional Finalism', text: 'An imaginary, often perfect goal that we aim for in the future. This goal acts like a roadmap, unifying and explaining all our actions today.' },
+                    { title: 'Social Interest', text: 'A feeling of belonging and concern for the community. This is the only measure of true psychological health—striving to be better while helping others.' }
+                ],
+                development: [
+                    { stage: 'Early Childhood', text: 'The first few years are crucial for developing your Style of Life (your unique coping pattern) based on how you react to your early inferiority feelings.' },
+                    { stage: 'Birth Order', text: 'The order in which you were born (oldest, middle, youngest) creates a different environment, leading to different common challenges and personalities.' }
+                ],
+                application: 'The older child (First Born) might develop a responsible, perfectionistic Style of Life because they felt "dethroned" by the second child. Meanwhile, the younger child might strive for superiority by being a comedian or risk-taker to get attention, demonstrating different Styles of Life based on their birth position.',
+                strengths: 'Adler’s theory is highly optimistic and social. It focuses on conscious choice and the power of the individual to create their life, making it easy to use in counseling and parenting education.',
+                weaknesses: 'The idea that all motivation comes from simply trying to overcome inferiority can seem too simple. Like Freud, many of his concepts are hard to test and measure scientifically.',
+                humanity: ['Optimistic: We are capable of growth, change, and genuine cooperation.', 'Free Choice: People are not just products of their environment; they actively choose their life goals.', 'Social Focus: Relationships and community are more important than biology or instinct.']
+            },
+            {
+                id: 'horney',
+                name: 'Karen Horney',
+                theory: 'Psychoanalytic Social Psychology',
+                image_url: 'https://share.google/images/MRkYIOf110zg7wcfj',
+                core_concepts: [
+                    { title: 'Basic Anxiety', text: 'A deep-seated feeling of being helpless and alone in a frightening world. It comes from poor relationships with parents (e.g., neglect, coldness) during childhood.' },
+                    { title: 'Neurotic Trends', text: 'The three unhealthy coping styles people use to escape Basic Anxiety: Moving Toward (over-compliance), Moving Against (aggression), and Moving Away (detachment).' },
+                    { title: 'Tyranny of the Shoulds', text: 'When a person tries to live up to an impossible "Idealized Self." They constantly think, "I should be perfect," which leads to self-hatred and anxiety.' }
+                ],
+                development: [
+                    { stage: 'The Need for Safety', text: 'The most important need for a child is to feel safe and loved. When this fails, the child develops a hidden hostility toward the parents, which turns into Basic Anxiety.' },
+                    { stage: 'The Split Self', text: 'Neurotic people create a gap between their "Real Self" (who they truly are) and their "Idealized Self" (who they think they should be), causing intense inner conflict.' }
+                ],
+                application: 'A person who always tries to please their partner and avoids all arguments (Moving Toward) is using a neurotic strategy to prevent abandonment and cope with Basic Anxiety. They sacrifice their own needs to keep the relationship safe.',
+                strengths: 'Horney correctly shifted the focus of psychology away from biological drives (like sex) and toward the profound impact of social and cultural pressures. Her work is excellent at explaining the roots of perfectionism and self-sabotage.',
+                weaknesses: 'The theory is focused heavily on explaining the development of neurosis (unhealthy patterns) and doesn’t give a very detailed picture of what a perfectly healthy person looks like.',
+                humanity: ['Optimistic: Humans have a natural potential for growth and health.', 'Free Choice: You can overcome the past and change your neurotic patterns through conscious effort.', 'Social: Personality is mainly shaped by your relationships and the culture you live in.']
+            },
+            {
+                id: 'fromm',
+                name: 'Erich Fromm',
+                theory: 'Humanistic Psychoanalysis',
+                image_url: 'https://share.google/images/WLb6UayQExVkshfNa',
+                core_concepts: [
+                    { title: 'The Human Dilemma', text: 'We are unique because we have animal instincts but also the ability to reason. This leaves us alone and searching for purpose—we are "freaks of the universe."' },
+                    { title: 'Relatedness', text: 'The need to connect with others healthily, which means practicing "Productive Love" (care, respect, responsibility, and deep understanding).' },
+                    { title: 'Escape from Freedom', text: 'Since freedom makes us lonely and anxious, we often try to escape it by conforming, becoming destructive, or submitting to an authoritarian figure.' }
+                ],
+                development: [
+                    { stage: 'Existential Needs', text: 'As we evolve, we develop five needs to replace our lost connection to nature: Relatedness, Transcendence (creativity), Rootedness (belonging), Sense of Identity, and a Frame of Orientation (a worldview).' },
+                    { stage: 'The Marketing Orientation', text: 'In modern society, many people develop a harmful way of relating where they view themselves and others as products to be bought and sold, valuing outward success over real character.' }
+                ],
+                application: 'Many professionals develop a Marketing Orientation: they constantly change their skills and persona to match what the market demands, losing their genuine identity in the process. Their self-worth depends entirely on how successfully they can sell themselves or their image.',
+                strengths: 'Fromm successfully combined psychology with sociology and philosophy, offering a powerful way to critique the social sicknesses of modern culture (like consumerism and alienation). He promoted a view of humanity focused on ethical behavior and love.',
+                weaknesses: 'His work is very philosophical and doesn’t offer easy, testable psychological experiments. It is often seen as more of a social commentary on culture than a strict, testable personality theory.',
+                humanity: ['Free Choice: Humans are free to shape their own character and destiny.', 'Optimistic: Humans are inherently good and driven toward positive values like love and reason.', 'Teleology: Behavior is purposeful and guided by fundamental human needs.']
+            }
+        ];
+        
+        // State management for the currently loaded theory
+        let currentTheory = theories[0]; // Default to Freud
+
+        // Function to dynamically generate the HTML content based on the selected theory data
+        function generateTheoryHTML(theory) {
+            currentTheory = theory; // Update global state
+            let html = `
+                <!-- Theorist Image and Title Block -->
+                <div class="flex flex-col md:flex-row gap-6 mb-8 items-start md:items-center interactive-card p-6 rounded-xl">
+                    <div class="md:w-1/4 w-full flex-shrink-0">
+                        <div class="rounded-lg overflow-hidden shadow-2xl bg-gray-900 border-2 border-yellow-500/50">
+                            <!-- Image URL -->
+                            <img src="${theory.image_url}" alt="${theory.name}" class="w-full h-auto object-cover rounded-md aspect-square" onerror="this.onerror=null; this.src='https://placehold.co/400x400/1e1e1e/e0e0e0?text=${theory.name.replace(/\s/g, '+')}+Portrait+Loading+Error';" />
+                            <p class="text-center text-sm text-gray-500 p-2">Portrait of ${theory.name}</p>
+                        </div>
+                    </div>
+                    <div class="md:w-3/4 w-full">
+                        <h2 class="text-4xl section-title font-bold mb-2">${theory.name}</h2>
+                        <h3 class="text-2xl text-yellow-400 font-semibold mb-4">${theory.theory}</h3>
+                        <p class="text-lg text-gray-300">This theory looks at the deeper reasons behind human action, moving our focus from simple behavior to the complexities of the human mind.</p>
+                    </div>
+                </div>
+                <div class="space-y-8">
+            `;
+
+            // --- 3A. Key Concepts ---
+            html += `<h3 class="text-3xl section-title font-bold mt-8 mb-4 border-b border-gray-700 pb-2">Key Concepts (The Main Ideas)</h3>`;
+            html += `<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">`;
+            theory.core_concepts.forEach(concept => {
+                html += `
+                    <div class="interactive-card p-4 rounded-md h-full">
+                        <h4 class="font-bold text-yellow-400 text-xl mb-2">${concept.title}</h4>
+                        <p class="text-sm text-gray-400 detail-point">${concept.text}</p>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+
+            // --- Development Stages ---
+            html += `<h3 class="text-3xl section-title font-bold mt-8 mb-4 border-b border-gray-700 pb-2">How Personality Develops</h3>`;
+            html += `<div class="space-y-4 text-gray-300">`;
+            theory.development.forEach(stage => {
+                html += `
+                    <div class="detail-point">
+                        <p class="font-bold text-blue-400">${stage.stage}</p>
+                        <p>${stage.text}</p>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+
+            // --- 3B. Real-Life Application (25% Criteria) ---
+            html += `<h3 class="text-3xl section-title font-bold mt-8 mb-4 border-b border-gray-700 pb-2">Real-Life Example</h3>`;
+            html += `<div class="interactive-card p-6 rounded-md border-green-500 border-l-4">
+                <p class="italic text-gray-300">${theory.application}</p>
+            </div>`;
+
+            // --- 3C. Critical Evaluation (30% Criteria) ---
+            html += `<h3 class="text-3xl section-title font-bold mt-8 mb-4 border-b border-gray-700 pb-2">Critical Evaluation (A Fair Look)</h3>`;
+            html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="interactive-card p-4 rounded-md border-l-4 border-green-400">
+                    <h4 class="font-bold text-green-400 text-xl mb-2">Strengths (What it does well)</h4>
+                    <p class="text-sm text-gray-400">${theory.strengths}</p>
+                </div>
+                <div class="interactive-card p-4 rounded-md border-l-4 border-red-400">
+                    <h4 class="font-bold text-red-400 text-xl mb-2">Weaknesses (Where it falls short)</h4>
+                    <p class="text-sm text-gray-400">${theory.weaknesses}</p>
+                </div>
+            </div>`;
+
+            // --- Concept of Humanity ---
+            html += `<h3 class="text-3xl section-title font-bold mt-8 mb-4 border-b border-gray-700 pb-2">Concept of Humanity (What Drives Us)</h3>`;
+            html += `<ul class="list-disc list-inside ml-4 text-gray-300 space-y-2">`;
+            theory.humanity.forEach(point => {
+                html += `<li>${point}</li>`;
+            });
+            html += `</ul>`;
+
+            html += `</div>`; // Close space-y-8
+            return html;
+        }
+
+
+        const contentArea = document.getElementById('theory-content');
+        const tocMenu = document.getElementById('toc-menu');
+
+        // Function to render the TOC menu
+        function renderTOC() {
+            tocMenu.innerHTML = '';
+            theories.forEach(theory => {
+                const item = document.createElement('div');
+                item.className = 'toc-item p-3 rounded-lg text-lg';
+                item.id = `toc-${theory.id}`;
+                item.onclick = () => loadTheory(theory.id);
+                item.innerHTML = `<span class="font-bold">${theory.name}</span> <br> <span class="text-sm text-gray-400">${theory.theory}</span>`;
+                tocMenu.appendChild(item);
+            });
+        }
+
+        // Function to load and display the selected theory content
+        function loadTheory(id) {
+            const theory = theories.find(t => t.id === id);
+            if (theory) {
+                
+                contentArea.innerHTML = generateTheoryHTML(theory);
+                
+                // Update TOC active state
+                document.querySelectorAll('.toc-item').forEach(item => {
+                    item.classList.remove('active-theory', 'text-yellow-200');
+                    item.classList.add('text-gray-300');
+                });
+                const activeItem = document.getElementById(`toc-${id}`);
+                activeItem.classList.add('active-theory');
+                activeItem.classList.remove('text-gray-300');
+                
+                // Scroll to top of content
+                contentArea.scrollTop = 0;
+                
+                document.getElementById('conclusion-section').style.display = 'block';
+            }
+        }
+        
+        // Initialize the E-Magazine on load
+        window.onload = () => {
+            renderTOC();
+            // Load Freud's content by default
+            loadTheory('freud'); 
+        };
+    </script>
+</body>
+</html>
